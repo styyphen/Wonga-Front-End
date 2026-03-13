@@ -1,0 +1,22 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  --page-ink: #18202b;
+  --page-soft-ink: #5b6777;
+  --page-bg: #f5f2eb;
+  --page-panel: rgba(255, 255, 255, 0.8);
+  --page-panel-border: rgba(24, 32, 43, 0.08);
+  --accent: #bf4f1f;
+  --accent-deep: #7a2d0d;
+  --accent-soft: #ffe8db;
+  --success-bg: #e3f6ed;
+  --success-ink: #155239;
+  --warning-bg: #fff4d3;
+  --warning-ink: #7b5b00;
+  --danger-bg: #ffe1df;
+  --danger-ink: #8b1e1a;
+  --shadow-large: 0 24px 60px rgba(24, 32, 43, 0.14);
+  --shadow-card: 0 18px 38px rgba(24, 32, 43, 0.09);
+}
