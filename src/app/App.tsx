@@ -1,8 +1,32 @@
 import { NavLink, Navigate, Route, Routes } from "react-router-dom";
+import { LoginPage } from "../features/auth/pages/LoginPage";
 import { RegisterPage } from "../features/auth/pages/RegisterPage";
+import { useAuth } from "./providers/AuthProvider";
 
 function HomeRedirect() {
-  return <Navigate to="/register" replace />;
+  const { isAuthenticated } = useAuth();
+  return <Navigate to={isAuthenticated ? "/me" : "/login"} replace />;
+}
+
+function SessionPage() {
+  const { session, logout } = useAuth();
+
+  if (!session) {
+    return <Navigate to="/login" replace />;
+  }
+
+  return (
+    <section className="card">
+      <div className="card-header">
+        <p className="section-label">Session</p>
+        <h2>Signed in</h2>
+        <p>Your access token expires at {new Date(session.expiresUtc).toLocaleString()}.</p>
+      </div>
+      <button className="ghost-button" type="button" onClick={logout}>
+        Log out
+      </button>
+    </section>
+  );
 }
 
 export default function App() {
@@ -16,6 +40,7 @@ export default function App() {
         </div>
         <nav className="site-nav">
           <NavLink to="/register">Register</NavLink>
+          <NavLink to="/login">Login</NavLink>
         </nav>
       </header>
 
@@ -23,6 +48,8 @@ export default function App() {
         <Routes>
           <Route path="/" element={<HomeRedirect />} />
           <Route path="/register" element={<RegisterPage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/me" element={<SessionPage />} />
           <Route path="*" element={<HomeRedirect />} />
         </Routes>
       </main>

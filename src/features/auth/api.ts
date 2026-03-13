@@ -12,8 +12,25 @@ export type RegisterResponse = {
   email: string;
 };
 
+export type LoginRequest = {
+  email: string;
+  password: string;
+};
+
+export type LoginResponse = {
+  accessToken: string;
+  expiresUtc: string;
+};
+
 export function registerUser(payload: RegisterRequest) {
   return requestJson<RegisterResponse>("/identity/register", {
+    method: "POST",
+    body: payload
+  });
+}
+
+export function loginUser(payload: LoginRequest) {
+  return requestJson<LoginResponse>("/identity/login", {
     method: "POST",
     body: payload
   });
