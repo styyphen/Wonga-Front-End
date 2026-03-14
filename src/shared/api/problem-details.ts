@@ -2,6 +2,7 @@ export type ProblemDetails = {
   title?: string;
   detail?: string;
   status?: number;
+  errors?: Record<string, string[]>;
 };
 
 export class ApiError extends Error {
@@ -43,4 +44,14 @@ export function getErrorMessage(error: unknown, fallbackMessage: string) {
   }
 
   return fallbackMessage;
+}
+
+export function getValidationMessages(problem?: ProblemDetails) {
+  if (!problem?.errors) {
+    return [];
+  }
+
+  return Object.entries(problem.errors).flatMap(([field, messages]) =>
+    messages.map((message) => `${field}: ${message}`)
+  );
 }

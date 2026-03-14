@@ -1,7 +1,11 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { registerUser } from "../api";
-import { getErrorMessage } from "../../../shared/api/problem-details";
+import {
+  ApiError,
+  getErrorMessage,
+  getValidationMessages
+} from "../../../shared/api/problem-details";
 import { FormField } from "../../../shared/ui/FormField";
 import { FormNotice } from "../../../shared/ui/FormNotice";
 
@@ -24,6 +28,7 @@ export function RegisterPage() {
   const [form, setForm] = useState<RegisterFormState>(initialState);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<string[]>([]);
 
   function updateField(name: keyof RegisterFormState, value: string) {
     setForm((current) => ({ ...current, [name]: value }));
@@ -33,6 +38,7 @@ export function RegisterPage() {
     event.preventDefault();
     setIsSubmitting(true);
     setErrorMessage(null);
+    setFieldErrors([]);
 
     try {
       await registerUser(form);
@@ -43,6 +49,10 @@ export function RegisterPage() {
         }
       });
     } catch (error) {
+      if (error instanceof ApiError) {
+        setFieldErrors(getValidationMessages(error.problem));
+      }
+
       setErrorMessage(getErrorMessage(error, "Registration failed."));
     } finally {
       setIsSubmitting(false);
@@ -83,7 +93,16 @@ export function RegisterPage() {
           type="password"
           value={form.password}
           onChange={(value) => updateField("password", value)}
+          helperText="Use at least 8 characters."
         />
+
+        {fieldErrors.length > 0 ? (
+          <FormNotice tone="warning">
+            {fieldErrors.map((message) => (
+              <div key={message}>{message}</div>
+            ))}
+          </FormNotice>
+        ) : null}
 
         {errorMessage ? <FormNotice tone="danger">{errorMessage}</FormNotice> : null}
 

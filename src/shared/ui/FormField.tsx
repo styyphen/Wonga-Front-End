@@ -4,6 +4,7 @@ type FormFieldProps = {
   onChange: (value: string) => void;
   type?: string;
   autoComplete?: string;
+  helperText?: string;
 };
 
 export function FormField({
@@ -11,7 +12,8 @@ export function FormField({
   value,
   onChange,
   type = "text",
-  autoComplete
+  autoComplete,
+  helperText
 }: FormFieldProps) {
   return (
     <label className="field">
@@ -22,6 +24,7 @@ export function FormField({
         value={value}
         onChange={(event) => onChange(event.target.value)}
       />
+      {helperText ? <small>{helperText}</small> : null}
     </label>
   );
 }
