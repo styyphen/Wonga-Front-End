@@ -1,35 +1,28 @@
+import type { ReactNode } from "react";
 import { NavLink, Navigate, Route, Routes } from "react-router-dom";
 import { LoginPage } from "../features/auth/pages/LoginPage";
 import { RegisterPage } from "../features/auth/pages/RegisterPage";
+import { ProfilePage } from "../features/profile/pages/ProfilePage";
 import { useAuth } from "./providers/AuthProvider";
+
+function RequireAuth({ children }: { children: ReactNode }) {
+  const { isAuthenticated } = useAuth();
+
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace />;
+  }
+
+  return <>{children}</>;
+}
 
 function HomeRedirect() {
   const { isAuthenticated } = useAuth();
   return <Navigate to={isAuthenticated ? "/me" : "/login"} replace />;
 }
 
-function SessionPage() {
-  const { session, logout } = useAuth();
-
-  if (!session) {
-    return <Navigate to="/login" replace />;
-  }
-
-  return (
-    <section className="card">
-      <div className="card-header">
-        <p className="section-label">Session</p>
-        <h2>Signed in</h2>
-        <p>Your access token expires at {new Date(session.expiresUtc).toLocaleString()}.</p>
-      </div>
-      <button className="ghost-button" type="button" onClick={logout}>
-        Log out
-      </button>
-    </section>
-  );
-}
-
 export default function App() {
+  const { isAuthenticated, logout } = useAuth();
+
   return (
     <div className="app-shell">
       <div className="app-backdrop" aria-hidden="true" />
@@ -41,6 +34,12 @@ export default function App() {
         <nav className="site-nav">
           <NavLink to="/register">Register</NavLink>
           <NavLink to="/login">Login</NavLink>
+          <NavLink to="/me">My Profile</NavLink>
+          {isAuthenticated ? (
+            <button className="ghost-button" type="button" onClick={logout}>
+              Log out
+            </button>
+          ) : null}
         </nav>
       </header>
 
@@ -49,7 +48,14 @@ export default function App() {
           <Route path="/" element={<HomeRedirect />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/login" element={<LoginPage />} />
-          <Route path="/me" element={<SessionPage />} />
+          <Route
+            path="/me"
+            element={
+              <RequireAuth>
+                <ProfilePage />
+              </RequireAuth>
+            }
+          />
           <Route path="*" element={<HomeRedirect />} />
         </Routes>
       </main>

@@ -3,6 +3,7 @@ import { ApiError } from "./problem-details";
 type RequestOptions = {
   method?: string;
   body?: unknown;
+  accessToken?: string;
   signal?: AbortSignal;
 };
 
@@ -25,6 +26,10 @@ export async function requestJson<T>(path: string, options: RequestOptions = {})
 
   if (options.body !== undefined) {
     headers.set("Content-Type", "application/json");
+  }
+
+  if (options.accessToken) {
+    headers.set("Authorization", `Bearer ${options.accessToken}`);
   }
 
   const response = await fetch(buildUrl(path), {
