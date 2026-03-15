@@ -29,7 +29,7 @@ services:
       context: ../Wonga-Platform
       dockerfile: eng/docker/service.Dockerfile
       args:
-        PROJECT_PATH: src/Gateway/Wonga.Gateway.Api/Wonga.Gateway.Api.csproj
+        PROJECT_PATH: src/Wonga.Gateway.Api/Wonga.Gateway.Api.csproj
         ENTRY_DLL: Wonga.Gateway.Api.dll
     environment:
       ASPNETCORE_URLS: http://+:8080
@@ -47,7 +47,7 @@ services:
       context: ../Wonga-Platform
       dockerfile: eng/docker/service.Dockerfile
       args:
-        PROJECT_PATH: src/Services/Identity/Wonga.Services.Identity.Api/Wonga.Services.Identity.Api.csproj
+        PROJECT_PATH: src/Wonga.Services.Identity.Api/Wonga.Services.Identity.Api.csproj
         ENTRY_DLL: Wonga.Services.Identity.Api.dll
     environment:
       ASPNETCORE_URLS: http://+:8080
@@ -67,7 +67,7 @@ services:
       context: ../Wonga-Platform
       dockerfile: eng/docker/service.Dockerfile
       args:
-        PROJECT_PATH: src/Services/UserProfile/Wonga.Services.UserProfile.Api/Wonga.Services.UserProfile.Api.csproj
+        PROJECT_PATH: src/Wonga.Services.UserProfile.Api/Wonga.Services.UserProfile.Api.csproj
         ENTRY_DLL: Wonga.Services.UserProfile.Api.dll
     environment:
       ASPNETCORE_URLS: http://+:8080
