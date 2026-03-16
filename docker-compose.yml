@@ -4,8 +4,11 @@ services:
       context: .
       args:
         VITE_API_BASE_URL: /api
+    environment:
+      PORT: 8080
+      GATEWAY_BASE_URL: http://gateway:8080
     ports:
-      - "3000:80"
+      - "3000:8080"
     depends_on:
       gateway:
         condition: service_started
